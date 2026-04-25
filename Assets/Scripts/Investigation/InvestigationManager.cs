@@ -8,7 +8,7 @@ using DetectiveGame.Witness;
 
 namespace DetectiveGame.Investigation
 {
-    public class InvestigationManager : MonoBehaviour
+    public class InvestigationManager : MonoBehaviour, ICaseAware
     {
         public static InvestigationManager Instance { get; private set; }
 
@@ -17,11 +17,13 @@ namespace DetectiveGame.Investigation
         public event Action<InvestigationPointDataSO> OnPointInvestigated;
         public event Action<EvidenceDataSO> OnEvidenceFromInvestigation;
         public event Action<WitnessDataSO> OnWitnessFromInvestigation;
+        public event Action OnInvestigationCleared;
 
         private CaseDataSO _currentCase;
         private SceneDataSO _currentScene;
         private Dictionary<string, SceneState> _sceneStates = new Dictionary<string, SceneState>();
         private Dictionary<string, PointState> _pointStates = new Dictionary<string, PointState>();
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -31,6 +33,82 @@ namespace DetectiveGame.Investigation
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.InvestigationState;
+            state.SceneStates.Clear();
+            state.PointStates.Clear();
+
+            foreach (var kvp in _sceneStates)
+            {
+                state.SceneStates[kvp.Key] = new SceneStateEntry
+                {
+                    IsUnlocked = kvp.Value.IsUnlocked,
+                    VisitCount = kvp.Value.VisitCount
+                };
+            }
+
+            foreach (var kvp in _pointStates)
+            {
+                state.PointStates[kvp.Key] = new PointStateEntry
+                {
+                    Status = kvp.Value.Status
+                };
+            }
+
+            state.CurrentSceneId = _currentScene?.SceneId ?? "";
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.InvestigationState;
+            if (state.SceneStates.Count == 0 && state.PointStates.Count == 0) return;
+
+            var sceneLookup = new Dictionary<string, SceneDataSO>();
+            var pointLookup = new Dictionary<string, InvestigationPointDataSO>();
+
+            if (currentCase.CaseData != null)
+            {
+                foreach (var scene in currentCase.CaseData.Scenes)
+                {
+                    sceneLookup[scene.SceneId] = scene;
+                    foreach (var point in scene.InvestigationPoints)
+                    {
+                        pointLookup[point.Id] = point;
+                    }
+                }
+            }
+
+            var investigationStateData = new InvestigationStateData
+            {
+                CurrentSceneId = state.CurrentSceneId,
+                SceneStates = state.SceneStates,
+                PointStates = state.PointStates
+            };
+
+            LoadInvestigationStateData(investigationStateData, currentCase.CaseData, sceneLookup, pointLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _currentCase = null;
+            _currentScene = null;
+            _sceneStates.Clear();
+            _pointStates.Clear();
+            OnInvestigationCleared?.Invoke();
         }
 
         public void InitializeInvestigation(CaseDataSO currentCase)

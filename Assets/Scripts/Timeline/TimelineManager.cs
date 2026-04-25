@@ -7,7 +7,7 @@ using DetectiveGame.Evidence;
 
 namespace DetectiveGame.Timeline
 {
-    public class TimelineManager : MonoBehaviour
+    public class TimelineManager : MonoBehaviour, ICaseAware
     {
         public static TimelineManager Instance { get; private set; }
 
@@ -18,6 +18,7 @@ namespace DetectiveGame.Timeline
         public event Action<bool> OnTimelineCompleted;
         public event Action<ComprehensiveValidationResult> OnValidationPerformed;
         public event Action<List<string>> OnErrorsFound;
+        public event Action OnTimelineCleared;
 
         private TimelineDataSO _currentTimeline;
         private Dictionary<string, TimelineEventState> _eventStates = new Dictionary<string, TimelineEventState>();
@@ -25,6 +26,7 @@ namespace DetectiveGame.Timeline
         private int _currentScore;
         private bool _isCompleted;
         private ComprehensiveValidationResult _lastValidationResult;
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -34,6 +36,75 @@ namespace DetectiveGame.Timeline
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.TimelineState;
+            state.EventStates.Clear();
+            state.PlacedEventOrder.Clear();
+
+            foreach (var kvp in _eventStates)
+            {
+                state.EventStates[kvp.Key] = new TimelineEventStateEntry
+                {
+                    IsUnlocked = kvp.Value.IsUnlocked,
+                    IsPlaced = kvp.Value.IsPlaced,
+                    PlacementIndex = kvp.Value.PlacementIndex
+                };
+            }
+
+            state.PlacedEventOrder = _placedEvents.Select(e => e.Id).ToList();
+            state.CurrentScore = _currentScore;
+            state.IsCompleted = _isCompleted;
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.TimelineState;
+            if (state.EventStates.Count == 0) return;
+
+            var eventLookup = new Dictionary<string, TimelineEventSO>();
+            if (currentCase.CaseData?.TimelineData != null)
+            {
+                foreach (var ev in currentCase.CaseData.TimelineData.AllEvents)
+                {
+                    eventLookup[ev.Id] = ev;
+                }
+            }
+
+            var timelineStateData = new TimelineStateData
+            {
+                TimelineId = currentCase.CaseData?.TimelineData?.Id ?? "",
+                CurrentScore = state.CurrentScore,
+                IsCompleted = state.IsCompleted,
+                EventStates = state.EventStates,
+                PlacedEventOrder = state.PlacedEventOrder
+            };
+
+            LoadTimelineStateData(timelineStateData, currentCase.CaseData?.TimelineData, eventLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _currentTimeline = null;
+            _eventStates.Clear();
+            _placedEvents.Clear();
+            _currentScore = 0;
+            _isCompleted = false;
+            _lastValidationResult = null;
+            OnTimelineCleared?.Invoke();
         }
 
         public void InitializeTimeline(TimelineDataSO timeline)

@@ -7,7 +7,7 @@ using DetectiveGame.Evidence;
 
 namespace DetectiveGame.Deduction
 {
-    public class DeductionManager : MonoBehaviour
+    public class DeductionManager : MonoBehaviour, ICaseAware
     {
         public static DeductionManager Instance { get; private set; }
 
@@ -17,6 +17,7 @@ namespace DetectiveGame.Deduction
         public event Action<DeductionNodeSO, int> OnNodeAnswerSubmitted;
         public event Action<string, JudgementType> OnJudgementMade;
         public event Action<int> OnDeductionScoreChanged;
+        public event Action OnDeductionCleared;
 
         private DeductionBoardDataSO _currentBoard;
         private Dictionary<string, CharacterState> _characterStates = new Dictionary<string, CharacterState>();
@@ -24,6 +25,7 @@ namespace DetectiveGame.Deduction
         private List<PlacedRelationship> _placedRelationships = new List<PlacedRelationship>();
         private Dictionary<JudgementType, string> _finalJudgements = new Dictionary<JudgementType, string>();
         private int _currentScore;
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -33,6 +35,106 @@ namespace DetectiveGame.Deduction
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.DeductionState;
+            state.CharacterStates.Clear();
+            state.NodeStates.Clear();
+            state.PlacedRelationships.Clear();
+            state.FinalJudgements.Clear();
+
+            foreach (var kvp in _characterStates)
+            {
+                state.CharacterStates[kvp.Key] = new CharacterStateEntry
+                {
+                    IsRevealed = kvp.Value.IsRevealed
+                };
+            }
+
+            foreach (var kvp in _nodeStates)
+            {
+                state.NodeStates[kvp.Key] = new NodeStateEntry
+                {
+                    IsUnlocked = kvp.Value.IsUnlocked,
+                    IsAnswered = kvp.Value.IsAnswered,
+                    SelectedOptionIndex = kvp.Value.SelectedOptionIndex
+                };
+            }
+
+            state.PlacedRelationships = _placedRelationships
+                .Select(r => new PlacedRelationshipEntry
+                {
+                    CharacterAId = r.CharacterA.CharacterId,
+                    CharacterBId = r.CharacterB.CharacterId,
+                    RelationshipType = r.RelationshipType
+                })
+                .ToList();
+
+            foreach (var kvp in _finalJudgements)
+            {
+                state.FinalJudgements[kvp.Key.ToString()] = kvp.Value;
+            }
+
+            state.BoardId = _currentBoard?.Id ?? "";
+            state.CurrentScore = _currentScore;
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.DeductionState;
+            if (state.CharacterStates.Count == 0 && state.NodeStates.Count == 0) return;
+
+            var characterLookup = new Dictionary<string, CharacterDataSO>();
+            var nodeLookup = new Dictionary<string, DeductionNodeSO>();
+
+            if (currentCase.CaseData?.DeductionBoard != null)
+            {
+                var board = currentCase.CaseData.DeductionBoard;
+                foreach (var dedChar in board.Characters)
+                {
+                    characterLookup[dedChar.Character.CharacterId] = dedChar.Character;
+                }
+                foreach (var node in board.DeductionNodes)
+                {
+                    nodeLookup[node.Id] = node;
+                }
+            }
+
+            var deductionStateData = new DeductionStateData
+            {
+                BoardId = state.BoardId,
+                CurrentScore = state.CurrentScore,
+                CharacterStates = state.CharacterStates,
+                NodeStates = state.NodeStates,
+                PlacedRelationships = state.PlacedRelationships,
+                FinalJudgements = state.FinalJudgements
+            };
+
+            LoadDeductionStateData(deductionStateData, currentCase.CaseData?.DeductionBoard, characterLookup, nodeLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _currentBoard = null;
+            _characterStates.Clear();
+            _nodeStates.Clear();
+            _placedRelationships.Clear();
+            _finalJudgements.Clear();
+            _currentScore = 0;
+            OnDeductionCleared?.Invoke();
         }
 
         public void InitializeBoard(DeductionBoardDataSO board)
@@ -464,7 +566,7 @@ namespace DetectiveGame.Deduction
 
             foreach (var kvp in _finalJudgements)
             {
-                data.FinalJudgements[kvp.Key] = kvp.Value;
+                data.FinalJudgements[kvp.Key.ToString()] = kvp.Value;
             }
 
             return data;
@@ -530,7 +632,10 @@ namespace DetectiveGame.Deduction
             _finalJudgements.Clear();
             foreach (var kvp in data.FinalJudgements)
             {
-                _finalJudgements[kvp.Key] = kvp.Value;
+                if (Enum.TryParse<JudgementType>(kvp.Key, out var type))
+                {
+                    _finalJudgements[type] = kvp.Value;
+                }
             }
         }
     }
@@ -572,7 +677,7 @@ namespace DetectiveGame.Deduction
         public Dictionary<string, CharacterStateEntry> CharacterStates = new Dictionary<string, CharacterStateEntry>();
         public Dictionary<string, NodeStateEntry> NodeStates = new Dictionary<string, NodeStateEntry>();
         public List<PlacedRelationshipEntry> PlacedRelationships = new List<PlacedRelationshipEntry>();
-        public Dictionary<JudgementType, string> FinalJudgements = new Dictionary<JudgementType, string>();
+        public Dictionary<string, string> FinalJudgements = new Dictionary<string, string>();
     }
 
     [System.Serializable]

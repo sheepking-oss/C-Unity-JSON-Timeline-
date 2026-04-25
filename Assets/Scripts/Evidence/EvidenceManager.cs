@@ -6,16 +6,18 @@ using DetectiveGame.Core;
 
 namespace DetectiveGame.Evidence
 {
-    public class EvidenceManager : MonoBehaviour
+    public class EvidenceManager : MonoBehaviour, ICaseAware
     {
         public static EvidenceManager Instance { get; private set; }
 
         public event Action<EvidenceDataSO> OnEvidenceAdded;
         public event Action<EvidenceDataSO> OnEvidenceUpdated;
         public event Action<EvidenceDataSO, EvidenceDataSO, string> OnContradictionFound;
+        public event Action OnEvidenceCleared;
 
         private Dictionary<string, EvidenceState> _evidenceStates = new Dictionary<string, EvidenceState>();
         private List<ContradictionRecord> _discoveredContradictions = new List<ContradictionRecord>();
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -25,6 +27,77 @@ namespace DetectiveGame.Evidence
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.EvidenceState;
+            state.EvidenceStates.Clear();
+            state.DiscoveredContradictions.Clear();
+
+            foreach (var kvp in _evidenceStates)
+            {
+                state.EvidenceStates[kvp.Key] = new EvidenceStateEntry
+                {
+                    IsCollected = kvp.Value.IsCollected,
+                    RevealedDetails = kvp.Value.RevealedDetails.ToList(),
+                    IsExhausted = kvp.Value.IsExhausted
+                };
+            }
+
+            foreach (var record in _discoveredContradictions)
+            {
+                state.DiscoveredContradictions.Add(new ContradictionRecordEntry
+                {
+                    Evidence1Id = record.Evidence1.EvidenceId,
+                    Evidence2Id = record.Evidence2.EvidenceId,
+                    Description = record.Description,
+                    Points = record.Points
+                });
+            }
+
+            state.TotalContradictionPoints = GetTotalContradictionPoints();
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.EvidenceState;
+            if (state.EvidenceStates.Count == 0) return;
+
+            var evidenceLookup = new Dictionary<string, EvidenceDataSO>();
+            if (currentCase.CaseData != null)
+            {
+                foreach (var ev in currentCase.CaseData.AllEvidence)
+                {
+                    evidenceLookup[ev.EvidenceId] = ev;
+                }
+            }
+
+            var evidenceStateData = new EvidenceStateData
+            {
+                EvidenceStates = state.EvidenceStates,
+                DiscoveredContradictions = state.DiscoveredContradictions
+            };
+
+            LoadEvidenceStateData(evidenceStateData, evidenceLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _evidenceStates.Clear();
+            _discoveredContradictions.Clear();
+            OnEvidenceCleared?.Invoke();
         }
 
         public void InitializeEvidence(IEnumerable<EvidenceDataSO> allEvidence)

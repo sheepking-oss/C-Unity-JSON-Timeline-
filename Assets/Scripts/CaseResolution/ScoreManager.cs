@@ -9,17 +9,19 @@ using DetectiveGame.Investigation;
 
 namespace DetectiveGame.CaseResolution
 {
-    public class ScoreManager : MonoBehaviour
+    public class ScoreManager : MonoBehaviour, ICaseAware
     {
         public static ScoreManager Instance { get; private set; }
 
         public event Action<int, int> OnScoreUpdated;
         public event Action<CaseOutcome> OnCaseClosed;
+        public event Action OnScoreCleared;
 
         private CaseDataSO _currentCase;
         private int _totalScore;
         private int _maxPossibleScore;
         private ScoreBreakdown _currentBreakdown;
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -29,6 +31,42 @@ namespace DetectiveGame.CaseResolution
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            if (currentCase.CaseData != null)
+            {
+                currentCase.Outcome = CaseOutcome.InProgress;
+            }
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            if (currentCase.CaseData != null)
+            {
+                InitializeForCase(currentCase.CaseData);
+            }
+        }
+
+        public void ClearAllStates()
+        {
+            _currentCase = null;
+            _totalScore = 0;
+            _maxPossibleScore = 0;
+            _currentBreakdown = null;
+            OnScoreCleared?.Invoke();
         }
 
         public void InitializeForCase(CaseDataSO currentCase)
