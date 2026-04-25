@@ -1,0 +1,66 @@
+[
+  {
+    "Id": "tl_security_starts",
+    "EventName": "保安换班",
+    "EventDescription": "18:00，保安陈大山开始夜班值守",
+    "EventTimeLabel": "18:00",
+    "SupportingEvidence": ["ev_security_log_art"],
+    "RequiredEvidenceToUnlock": []
+  },
+  {
+    "Id": "tl_restorer_leaves_fake",
+    "EventName": "修复师\"离开\"",
+    "EventDescription": "19:30，苏婉清在登记簿上签名离开，但她实际上没有真正离开",
+    "EventTimeLabel": "19:30",
+    "SupportingEvidence": ["ev_security_log_art", "ev_purchase_record"],
+    "RequiredEvidenceToUnlock": ["ev_security_log_art"]
+  },
+  {
+    "Id": "tl_curator_leaves_fake",
+    "EventName": "馆长\"离开\"",
+    "EventDescription": "20:00，林月如离开艺术馆，但她的车停在后门",
+    "EventTimeLabel": "20:00",
+    "SupportingEvidence": ["ev_security_log_art", "ev_purchase_record"],
+    "RequiredEvidenceToUnlock": ["ev_purchase_record"]
+  },
+  {
+    "Id": "tl_alarm_disabled",
+    "EventName": "警报被关闭",
+    "EventDescription": "21:10，名画展区的报警系统被从馆长办公室的电脑关闭",
+    "EventTimeLabel": "21:10",
+    "SupportingEvidence": ["ev_alarm_disabled"],
+    "RequiredEvidenceToUnlock": ["ev_alarm_disabled"]
+  },
+  {
+    "Id": "tl_security_gap",
+    "EventName": "监控空白",
+    "EventDescription": "21:15，名画展区的监控出现5分钟空白",
+    "EventTimeLabel": "21:15",
+    "SupportingEvidence": ["ev_security_log_art", "ev_alarm_disabled"],
+    "RequiredEvidenceToUnlock": ["ev_alarm_disabled"]
+  },
+  {
+    "Id": "tl_heist",
+    "EventName": "实施盗窃",
+    "EventDescription": "苏婉清在监控空白期间将真画换下，挂上她事先准备好的假画",
+    "EventTimeLabel": "21:15-21:20",
+    "SupportingEvidence": ["ev_broken_frame", "ev_fake_painting", "ev_dna_sample"],
+    "RequiredEvidenceToUnlock": ["ev_broken_frame", "ev_fake_painting"]
+  },
+  {
+    "Id": "tl_alarm_reactivated",
+    "EventName": "警报恢复",
+    "EventDescription": "21:20，报警系统被重新开启",
+    "EventTimeLabel": "21:20",
+    "SupportingEvidence": ["ev_alarm_disabled"],
+    "RequiredEvidenceToUnlock": ["ev_alarm_disabled"]
+  },
+  {
+    "Id": "tl_discovery",
+    "EventName": "发现失窃",
+    "EventDescription": "22:00，保安陈大山在例行巡逻时发现名画失踪",
+    "EventTimeLabel": "22:00",
+    "SupportingEvidence": [],
+    "RequiredEvidenceToUnlock": []
+  }
+]

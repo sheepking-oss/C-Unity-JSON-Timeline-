@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "char_curator",
+    "CharacterId": "char_curator",
+    "CharacterName": "林月如",
+    "CharacterDescription": "48岁，艺术馆馆长。负责这次展览的策划和安保工作。名画失窃后她显得非常焦虑。",
+    "Role": "Witness",
+    "IsSuspect": true,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_restorer",
+        "RelationshipType": "Colleague",
+        "RelationshipDescription": "艺术品修复师，为艺术馆工作多年"
+      },
+      {
+        "TargetCharacterId": "char_security_art",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "新雇用的保安"
+      }
+    ]
+  },
+  {
+    "Id": "char_security_art",
+    "CharacterId": "char_security_art",
+    "CharacterName": "陈大山",
+    "CharacterDescription": "35岁，艺术馆保安。案发当晚值夜班，是第一个发现名画失踪的人。",
+    "Role": "Witness",
+    "IsSuspect": true,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_curator",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "新雇用的保安"
+      },
+      {
+        "TargetCharacterId": "char_restorer",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "同事关系"
+      }
+    ]
+  },
+  {
+    "Id": "char_restorer",
+    "CharacterId": "char_restorer",
+    "CharacterName": "苏婉清",
+    "CharacterDescription": "42岁，艺术品修复师。在艺术馆工作了15年，负责维护包括《月光下的少女》在内的多幅名画。",
+    "Role": "Suspect",
+    "IsSuspect": true,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_curator",
+        "RelationshipType": "Colleague",
+        "RelationshipDescription": "为艺术馆工作多年"
+      },
+      {
+        "TargetCharacterId": "char_security_art",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "同事关系"
+      }
+    ]
+  }
+]

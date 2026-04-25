@@ -1,0 +1,30 @@
+{
+  "Id": "timeline_case002",
+  "TimelineTitle": "失窃案当晚时间线",
+  "TimelineDescription": "重建5月20日失窃案当晚的关键事件",
+  "StartTimeLabel": "18:00",
+  "EndTimeLabel": "22:00",
+  "TotalTimeHours": 4.0,
+  "EventIds": [
+    "tl_security_starts",
+    "tl_restorer_leaves_fake",
+    "tl_curator_leaves_fake",
+    "tl_security_gap",
+    "tl_alarm_disabled",
+    "tl_heist",
+    "tl_alarm_reactivated",
+    "tl_discovery"
+  ],
+  "CorrectOrderIds": [
+    "tl_security_starts",
+    "tl_restorer_leaves_fake",
+    "tl_curator_leaves_fake",
+    "tl_alarm_disabled",
+    "tl_security_gap",
+    "tl_heist",
+    "tl_alarm_reactivated",
+    "tl_discovery"
+  ],
+  "PointsPerCorrectPlacement": 20,
+  "BonusForPerfectOrder": 80
+}

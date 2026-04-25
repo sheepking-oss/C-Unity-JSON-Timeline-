@@ -1,0 +1,128 @@
+[
+  {
+    "Id": "scene_gallery",
+    "SceneId": "scene_gallery",
+    "SceneName": "主展厅",
+    "SceneDescription": "艺术馆的主展厅，名画《月光下的少女》就是在这里失窃的。",
+    "IsInitiallyUnlocked": true,
+    "RequiredEvidenceToUnlock": [],
+    "InvestigationPoints": [
+      {
+        "Id": "point_empty_wall",
+        "PointName": "空白墙面",
+        "PointDescription": "原本挂着《月光下的少女》的墙面现在空空如也，只剩下一个挂钩和一些画框碎片。",
+        "ExamineText": "墙面上还留着画框的印记。挂钩被暴力扯断，地上散落着一些画框碎片。在碎片中发现了一些不属于原画的现代颜料...",
+        "XPosition": 0.5,
+        "YPosition": 0.4,
+        "EvidenceObtained": ["ev_broken_frame"],
+        "WitnessUnlocked": ["wit_curator"],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_security_camera",
+        "PointName": "监控摄像头",
+        "PointDescription": "墙上的监控摄像头，正对着失窃画作的位置。",
+        "ExamineText": "监控摄像头看起来正常工作。但仔细观察后发现，摄像头的角度被人为调整过，无法看到失窃画作的完整画面。需要查看安保室的监控记录...",
+        "XPosition": 0.8,
+        "YPosition": 0.2,
+        "EvidenceObtained": [],
+        "WitnessUnlocked": ["wit_security_guard_art"],
+        "SceneUnlocked": ["scene_security_office"],
+        "RequiredEvidence": ["ev_broken_frame"]
+      },
+      {
+        "Id": "point_info_board",
+        "PointName": "信息牌",
+        "PointDescription": "展厅入口处的信息牌，介绍这次展览和参展作品。",
+        "ExamineText": "信息牌上介绍了《月光下的少女》的历史。这幅画是19世纪画家陈明远的代表作。值得注意的是，画家的后代在50年前移民海外，失去了联系...",
+        "XPosition": 0.15,
+        "YPosition": 0.6,
+        "EvidenceObtained": [],
+        "WitnessUnlocked": ["wit_restorer"],
+        "SceneUnlocked": ["scene_backroom"],
+        "RequiredEvidence": ["ev_broken_frame"]
+      }
+    ]
+  },
+  {
+    "Id": "scene_backroom",
+    "SceneId": "scene_backroom",
+    "SceneName": "修复工作室",
+    "SceneDescription": "艺术馆的修复工作室，苏婉清通常在这里工作。",
+    "IsInitiallyUnlocked": false,
+    "RequiredEvidenceToUnlock": ["ev_love_letters"],
+    "InvestigationPoints": [
+      {
+        "Id": "point_workdesk",
+        "PointName": "工作台",
+        "PointDescription": "苏婉清的工作台，上面摆满了各种颜料、画笔和画布。",
+        "ExamineText": "工作台上有一幅未完成的画作，画风与《月光下的少女》非常相似。在抽屉里发现了一叠旧信件...",
+        "XPosition": 0.5,
+        "YPosition": 0.5,
+        "EvidenceObtained": ["ev_love_letters", "ev_fake_painting"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_safe_cabinet",
+        "PointName": "保险柜",
+        "PointDescription": "工作室里的一个小型保险柜，看起来是用来存放贵重物品的。",
+        "ExamineText": "保险柜门是开着的。里面有一些旧文件，包括苏婉清的个人档案。文件显示她的母亲是一位名叫\"婉儿\"的艺术家...",
+        "XPosition": 0.8,
+        "YPosition": 0.6,
+        "EvidenceObtained": ["ev_dna_sample"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_love_letters"]
+      }
+    ]
+  },
+  {
+    "Id": "scene_security_office",
+    "SceneId": "scene_security_office",
+    "SceneName": "安保室",
+    "SceneDescription": "艺术馆的安保控制中心，所有监控画面都在这里显示。",
+    "IsInitiallyUnlocked": false,
+    "RequiredEvidenceToUnlock": ["ev_security_log_art"],
+    "InvestigationPoints": [
+      {
+        "Id": "point_monitor_wall",
+        "PointName": "监控墙",
+        "PointDescription": "一整面墙的监控屏幕，显示着艺术馆各个角落的实时画面。",
+        "ExamineText": "调出案发当晚的监控记录。注意到名画展区的监控在21:15出现了5分钟的空白。更奇怪的是，报警系统日志显示警报是从馆长办公室的电脑关闭的...",
+        "XPosition": 0.5,
+        "YPosition": 0.4,
+        "EvidenceObtained": ["ev_security_log_art", "ev_alarm_disabled"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_guard_locker",
+        "PointName": "保安储物柜",
+        "PointDescription": "保安的个人储物柜，上面标着陈大山的名字。",
+        "ExamineText": "储物柜被打开了。里面有一些个人物品，还有一幅用布包裹的画。这幅画看起来与失窃的《月光下的少女》一模一样...",
+        "XPosition": 0.2,
+        "YPosition": 0.7,
+        "EvidenceObtained": ["ev_insurance_policy"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_alarm_disabled"]
+      },
+      {
+        "Id": "point_admin_computer",
+        "PointName": "管理员电脑",
+        "PointDescription": "安保室里的一台电脑，可以访问管理员系统。",
+        "ExamineText": "查看系统日志，发现警报是用馆长的账户关闭的。还查到了馆长最近为这幅画投保的记录，保额高达5000万...",
+        "XPosition": 0.75,
+        "YPosition": 0.55,
+        "EvidenceObtained": ["ev_purchase_record"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_insurance_policy"]
+      }
+    ]
+  }
+]

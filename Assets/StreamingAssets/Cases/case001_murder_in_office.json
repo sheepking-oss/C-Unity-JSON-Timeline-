@@ -1,0 +1,61 @@
+{
+  "Id": "case001_murder_in_office",
+  "CaseTitle": "办公室谋杀案",
+  "CaseDescription": "某科技公司CEO被发现死在自己的办公室内。现场疑似密室，三名嫌疑人都有动机和不在场证明。你需要找出真相。",
+  "CaseNumber": 1,
+  "CaseDate": "2024年3月15日",
+  "PerfectScoreThreshold": 950,
+  "NormalEndingText": "你成功破案了！虽然有些细节还不够完美，但真相已经水落石出。凶手被绳之以法，正义得到了伸张。",
+  "PerfectEndingText": "完美结案！你不仅找出了真凶，还揭开了隐藏在案件背后的更大阴谋。所有的细节都完美吻合，你的推理能力令人惊叹！",
+  "SceneIds": [
+    "scene_office",
+    "scene_meeting_room",
+    "scene_security_room"
+  ],
+  "EvidenceIds": [
+    "ev_bloody_letter_opener",
+    "ev_victim_diary",
+    "ev_security_footage",
+    "ev_autopsy_report",
+    "ev_email_chain",
+    "ev_wedding_photo",
+    "ev_empty_poison_bottle",
+    "ev_broken_watch"
+  ],
+  "WitnessIds": [
+    "wit_secretary",
+    "wit_cfo",
+    "wit_security_guard"
+  ],
+  "TimelineId": "timeline_case001",
+  "DeductionBoardId": "deduction_board_case001",
+  "AnswerKeys": [
+    {
+      "Id": "ak001",
+      "QuestionId": "who_is_murderer",
+      "QuestionText": "谁是真正的凶手？",
+      "PointValue": 200,
+      "CorrectAnswerIds": ["suspect_cfo"],
+      "RequiresAllCorrect": false,
+      "HintText": "仔细检查财务记录和动机。"
+    },
+    {
+      "Id": "ak002",
+      "QuestionId": "what_is_murder_weapon",
+      "QuestionText": "真正的凶器是什么？",
+      "PointValue": 100,
+      "CorrectAnswerIds": ["weapon_poison"],
+      "RequiresAllCorrect": false,
+      "HintText": "尸检报告说明了什么？"
+    },
+    {
+      "Id": "ak003",
+      "QuestionId": "what_is_motive",
+      "QuestionText": "凶手的真正动机是什么？",
+      "PointValue": 150,
+      "CorrectAnswerIds": ["motive_embezzlement"],
+      "RequiresAllCorrect": false,
+      "HintText": "CEO的日记和邮件揭示了什么秘密？"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "Id": "scene_office",
+    "SceneId": "scene_office",
+    "SceneName": "CEO办公室",
+    "SceneDescription": "公司最高层的豪华办公室，张伟被发现死在他的办公桌前。",
+    "IsInitiallyUnlocked": true,
+    "RequiredEvidenceToUnlock": [],
+    "InvestigationPoints": [
+      {
+        "Id": "point_victim_body",
+        "PointName": "被害人尸体",
+        "PointDescription": "张伟的尸体坐在他的办公椅上，胸口有多处刺伤。",
+        "ExamineText": "被害人张伟，45岁，科技公司CEO。尸体仍有余温，死亡时间应该在数小时内。胸口的刺伤看起来是死后形成的...",
+        "XPosition": 0.5,
+        "YPosition": 0.4,
+        "EvidenceObtained": ["ev_bloody_letter_opener", "ev_victim_diary"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_office_desk",
+        "PointName": "办公桌",
+        "PointDescription": "一张巨大的实木办公桌，上面散落着各种文件。",
+        "ExamineText": "办公桌上发现了被害人的私人日记，里面记录了他最近的担忧。电脑还开着，邮件记录显示他和CFO王强之间有过激烈的争执...",
+        "XPosition": 0.65,
+        "YPosition": 0.45,
+        "EvidenceObtained": ["ev_email_chain"],
+        "WitnessUnlocked": ["wit_secretary"],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_safe",
+        "PointName": "保险箱",
+        "PointDescription": "墙角有一个保险箱，门是开着的。",
+        "ExamineText": "保险箱门是开着的，但看起来里面的东西并没有被翻乱。不过注意到保险箱的锁有被专业工具打开过的痕迹。这里有一些财务记录...",
+        "XPosition": 0.15,
+        "YPosition": 0.6,
+        "EvidenceObtained": ["ev_wedding_photo"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": ["scene_meeting_room"],
+        "RequiredEvidence": ["ev_email_chain"]
+      },
+      {
+        "Id": "point_bookshelf",
+        "PointName": "书架",
+        "PointDescription": "一面墙的书架，上面摆满了各种书籍和奖杯。",
+        "ExamineText": "书架上的书都整理得很整齐，但有一本书的位置看起来有些不对。仔细检查后发现这是一个暗格，里面有一个空的小玻璃瓶...",
+        "XPosition": 0.85,
+        "YPosition": 0.5,
+        "EvidenceObtained": ["ev_empty_poison_bottle"],
+        "WitnessUnlocked": ["wit_cfo"],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_autopsy_report"]
+      }
+    ]
+  },
+  {
+    "Id": "scene_meeting_room",
+    "SceneId": "scene_meeting_room",
+    "SceneName": "会议室",
+    "SceneDescription": "公司的大会议室，昨天晚上这里举办了一个重要的会议。",
+    "IsInitiallyUnlocked": false,
+    "RequiredEvidenceToUnlock": ["ev_wedding_photo"],
+    "InvestigationPoints": [
+      {
+        "Id": "point_meeting_table",
+        "PointName": "会议桌",
+        "PointDescription": "一张巨大的会议桌，上面还留着昨天会议的痕迹。",
+        "ExamineText": "会议桌上有一些文件和空杯子。仔细检查后，在桌角发现了一块损坏的手表碎片，看起来是最近掉在这里的...",
+        "XPosition": 0.5,
+        "YPosition": 0.5,
+        "EvidenceObtained": ["ev_broken_watch"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": ["scene_security_room"],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_whiteboard",
+        "PointName": "白板",
+        "PointDescription": "墙上的白板，上面有一些擦不掉的字迹痕迹。",
+        "ExamineText": "白板上残留着一些字迹，隐约可以看到\"审计\"、\"辞职\"、\"20年\"等字样。这和案件有什么关系？",
+        "XPosition": 0.3,
+        "YPosition": 0.3,
+        "EvidenceObtained": [],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_victim_diary"]
+      }
+    ]
+  },
+  {
+    "Id": "scene_security_room",
+    "SceneId": "scene_security_room",
+    "SceneName": "保安室",
+    "SceneDescription": "大楼底层的保安室，里面有监控系统的控制台。",
+    "IsInitiallyUnlocked": false,
+    "RequiredEvidenceToUnlock": ["ev_broken_watch"],
+    "InvestigationPoints": [
+      {
+        "Id": "point_security_monitors",
+        "PointName": "监控屏幕",
+        "PointDescription": "一整面墙的监控屏幕，显示着大楼各个角落的实时画面。",
+        "ExamineText": "调出昨晚的监控录像。CFO王强和秘书李敏都在案发前离开了大楼。但注意到22:45左右，停车场出口的摄像头出现了15分钟的空白...",
+        "XPosition": 0.5,
+        "YPosition": 0.4,
+        "EvidenceObtained": ["ev_security_footage"],
+        "WitnessUnlocked": ["wit_security_guard"],
+        "SceneUnlocked": [],
+        "RequiredEvidence": []
+      },
+      {
+        "Id": "point_security_log",
+        "PointName": "出入记录",
+        "PointDescription": "保安室里的人员出入登记簿。",
+        "ExamineText": "查看昨晚的出入记录。CFO王强在19:30签名离开，秘书李敏在20:15签名离开。但注意到这些签名都不是他们本人的笔迹...",
+        "XPosition": 0.7,
+        "YPosition": 0.6,
+        "EvidenceObtained": ["ev_autopsy_report"],
+        "WitnessUnlocked": [],
+        "SceneUnlocked": [],
+        "RequiredEvidence": ["ev_security_footage"]
+      }
+    ]
+  }
+]

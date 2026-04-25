@@ -1,0 +1,66 @@
+[
+  {
+    "Id": "tl_meeting_ends",
+    "EventName": "董事会结束",
+    "EventDescription": "晚上6点，公司董事会结束。张伟和王强在会议室激烈争执",
+    "EventTimeLabel": "18:00",
+    "SupportingEvidence": ["ev_email_chain", "ev_victim_diary"],
+    "RequiredEvidenceToUnlock": ["ev_email_chain"]
+  },
+  {
+    "Id": "tl_cfo_leaves_fake",
+    "EventName": "CFO\"离开\"",
+    "EventDescription": "监控显示王强在19:30离开大楼。但这是他的替身",
+    "EventTimeLabel": "19:30",
+    "SupportingEvidence": ["ev_security_footage", "ev_wedding_photo"],
+    "RequiredEvidenceToUnlock": ["ev_security_footage"]
+  },
+  {
+    "Id": "tl_secretary_leaves_fake",
+    "EventName": "秘书\"离开\"",
+    "EventDescription": "监控显示李敏在20:15离开大楼。但她其实也没有真正离开",
+    "EventTimeLabel": "20:15",
+    "SupportingEvidence": ["ev_security_footage"],
+    "RequiredEvidenceToUnlock": ["ev_security_footage"]
+  },
+  {
+    "Id": "tl_security_patrol",
+    "EventName": "保安巡逻",
+    "EventDescription": "21:00，保安赵刚开始例行巡逻",
+    "EventTimeLabel": "21:00",
+    "SupportingEvidence": ["ev_security_footage"],
+    "RequiredEvidenceToUnlock": []
+  },
+  {
+    "Id": "tl_poisoning",
+    "EventName": "投毒",
+    "EventDescription": "王强在22:00左右用神经性毒素杀害了张伟",
+    "EventTimeLabel": "22:00",
+    "SupportingEvidence": ["ev_autopsy_report", "ev_empty_poison_bottle"],
+    "RequiredEvidenceToUnlock": ["ev_autopsy_report", "ev_empty_poison_bottle"]
+  },
+  {
+    "Id": "tl_security_gap",
+    "EventName": "监控空白",
+    "EventDescription": "22:45-23:00，停车场出口的监控出现15分钟空白",
+    "EventTimeLabel": "22:45",
+    "SupportingEvidence": ["ev_security_footage", "ev_broken_watch"],
+    "RequiredEvidenceToUnlock": ["ev_broken_watch"]
+  },
+  {
+    "Id": "tl_attack",
+    "EventName": "伪造刺杀",
+    "EventDescription": "用拆信刀在死者身上伪造刺杀伤口，伪装成激情杀人",
+    "EventTimeLabel": "22:50",
+    "SupportingEvidence": ["ev_bloody_letter_opener", "ev_autopsy_report"],
+    "RequiredEvidenceToUnlock": ["ev_bloody_letter_opener", "ev_autopsy_report"]
+  },
+  {
+    "Id": "tl_body_discovered",
+    "EventName": "发现尸体",
+    "EventDescription": "23:00，保安赵刚在巡逻时发现了张伟的尸体",
+    "EventTimeLabel": "23:00",
+    "SupportingEvidence": [],
+    "RequiredEvidenceToUnlock": []
+  }
+]

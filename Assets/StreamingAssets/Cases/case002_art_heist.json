@@ -1,0 +1,61 @@
+{
+  "Id": "case002_art_heist",
+  "CaseTitle": "艺术馆失窃案",
+  "CaseDescription": "城市艺术馆价值连城的名画《月光下的少女》在展览期间神秘失踪。监控显示案发时段只有三个人接触过展区。",
+  "CaseNumber": 2,
+  "CaseDate": "2024年5月20日",
+  "PerfectScoreThreshold": 900,
+  "NormalEndingText": "名画失而复得，窃贼被抓获。虽然有些细节还不完全清楚，但重要的是案件得到了解决。",
+  "PerfectEndingText": "完美结案！你不仅找回了名画，还揭露了一个隐藏多年的身份之谜。原来窃贼的动机远不止金钱那么简单...",
+  "SceneIds": [
+    "scene_gallery",
+    "scene_backroom",
+    "scene_security_office"
+  ],
+  "EvidenceIds": [
+    "ev_broken_frame",
+    "ev_security_log_art",
+    "ev_alarm_disabled",
+    "ev_insurance_policy",
+    "ev_fake_painting",
+    "ev_love_letters",
+    "ev_dna_sample",
+    "ev_purchase_record"
+  ],
+  "WitnessIds": [
+    "wit_curator",
+    "wit_security_guard_art",
+    "wit_restorer"
+  ],
+  "TimelineId": "timeline_case002",
+  "DeductionBoardId": "deduction_board_case002",
+  "AnswerKeys": [
+    {
+      "Id": "ak002_001",
+      "QuestionId": "who_stole_the_painting",
+      "QuestionText": "谁是真正的窃贼？",
+      "PointValue": 200,
+      "CorrectAnswerIds": ["suspect_restorer"],
+      "RequiresAllCorrect": false,
+      "HintText": "仔细检查DNA证据和动机。"
+    },
+    {
+      "Id": "ak002_002",
+      "QuestionId": "where_is_the_painting",
+      "QuestionText": "名画现在在哪里？",
+      "PointValue": 100,
+      "CorrectAnswerIds": ["location_backroom"],
+      "RequiresAllCorrect": false,
+      "HintText": "假画是关键。"
+    },
+    {
+      "Id": "ak002_003",
+      "QuestionId": "what_is_real_motive",
+      "QuestionText": "窃贼的真正动机是什么？",
+      "PointValue": 150,
+      "CorrectAnswerIds": ["motive_family_secret"],
+      "RequiresAllCorrect": false,
+      "HintText": "情书和购买记录揭示了一个秘密。"
+    }
+  ]
+}

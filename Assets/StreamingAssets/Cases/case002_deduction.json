@@ -1,0 +1,150 @@
+{
+  "Id": "deduction_board_case002",
+  "BoardTitle": "失窃案推理板",
+  "BoardDescription": "分析动机、找出窃贼、确定名画下落",
+  "Characters": [
+    {
+      "CharacterId": "char_curator",
+      "BoardPositionX": 0.25,
+      "BoardPositionY": 0.5,
+      "RequiredEvidenceToReveal": []
+    },
+    {
+      "CharacterId": "char_security_art",
+      "BoardPositionX": 0.75,
+      "BoardPositionY": 0.5,
+      "RequiredEvidenceToReveal": []
+    },
+    {
+      "CharacterId": "char_restorer",
+      "BoardPositionX": 0.5,
+      "BoardPositionY": 0.2,
+      "RequiredEvidenceToReveal": []
+    }
+  ],
+  "CorrectRelationships": [
+    {
+      "CharacterAId": "char_restorer",
+      "CharacterBId": "char_curator",
+      "RelationshipType": "Colleague",
+      "SupportingEvidence": ["ev_insurance_policy", "ev_fake_painting"],
+      "RelationshipDescription": "林月如知道苏婉清的身份，两人合谋窃取了名画"
+    },
+    {
+      "CharacterAId": "char_restorer",
+      "CharacterBId": "char_security_art",
+      "RelationshipType": "Unknown",
+      "SupportingEvidence": ["ev_fake_painting"],
+      "RelationshipDescription": "陈大山被林月如收买，协助苏婉清实施盗窃"
+    },
+    {
+      "CharacterAId": "char_curator",
+      "CharacterBId": "char_security_art",
+      "RelationshipType": "Neutral",
+      "SupportingEvidence": ["ev_purchase_record"],
+      "RelationshipDescription": "林月如在案发当晚返回艺术馆，陈大山为她掩护"
+    }
+  ],
+  "DeductionNodeIds": [
+    "node_insurance_scam",
+    "node_fake_exchange",
+    "node_real_identity",
+    "node_accomplice",
+    "node_painting_location"
+  ],
+  "SuspectOptions": [
+    {
+      "OptionId": "suspect_curator",
+      "OptionText": "林月如（馆长）",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_insurance_policy", "ev_alarm_disabled"],
+      "Explanation": "林月如是同谋，但她不是主谋。真正的窃贼是苏婉清。"
+    },
+    {
+      "OptionId": "suspect_security",
+      "OptionText": "陈大山（保安）",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_fake_painting", "ev_purchase_record"],
+      "Explanation": "陈大山被收买作为内应，但他不是盗窃的主谋。"
+    },
+    {
+      "OptionId": "suspect_restorer",
+      "OptionText": "苏婉清（修复师）",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_dna_sample", "ev_fake_painting", "ev_love_letters"],
+      "Explanation": "苏婉清是原画家陈明远的外孙女，她认为这幅画应该属于她。林月如帮她实施了计划。"
+    },
+    {
+      "OptionId": "suspect_external",
+      "OptionText": "外部窃贼",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "没有外部人员入侵的痕迹。警报系统是用正确密码关闭的，说明是内部人员作案。"
+    }
+  ],
+  "MethodOptions": [
+    {
+      "OptionId": "method_break_in",
+      "OptionText": "强行闯入",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_broken_frame"],
+      "Explanation": "画框确实被破坏了，但警报系统是正常关闭的，这不是典型的强行闯入。"
+    },
+    {
+      "OptionId": "method_swap",
+      "OptionText": "偷梁换柱",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_fake_painting", "ev_dna_sample"],
+      "Explanation": "苏婉清用自己临摹的假画换下了真迹。这就是为什么画框有被破坏的痕迹——她需要让它看起来像是被盗走了。"
+    },
+    {
+      "OptionId": "method_insurance_fraud",
+      "OptionText": "保险诈骗",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_insurance_policy"],
+      "Explanation": "林月如确实为画作投保了巨额保险，但真正的目的不是骗保，而是让苏婉清拿回属于她的东西。"
+    },
+    {
+      "OptionId": "method_internal_theft",
+      "OptionText": "内部人员监守自盗",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_alarm_disabled"],
+      "Explanation": "这确实是内部人员所为，但动机和方法比这更复杂。"
+    }
+  ],
+  "MotiveOptions": [
+    {
+      "OptionId": "motive_money",
+      "OptionText": "金钱利益",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_insurance_policy"],
+      "Explanation": "金钱可能是一个因素，但不是苏婉清的主要动机。"
+    },
+    {
+      "OptionId": "motive_revenge",
+      "OptionText": "报复",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "没有证据表明这是报复行为。"
+    },
+    {
+      "OptionId": "motive_family_secret",
+      "OptionText": "家族秘密和遗产",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_love_letters", "ev_dna_sample", "ev_purchase_record"],
+      "Explanation": "苏婉清是原画家陈明远的外孙女。她的母亲是画家的私生女，这幅画是唯一的遗产。苏婉清认为这幅画应该属于她。"
+    },
+    {
+      "OptionId": "motive_art_obsession",
+      "OptionText": "对艺术的痴迷",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_fake_painting"],
+      "Explanation": "苏婉清确实热爱这幅画，但她的动机更个人化——这与她的家族有关。"
+    }
+  ],
+  "PointsPerCorrectRelationship": 25,
+  "PointsPerCorrectDeduction": 40,
+  "PointsForCorrectSuspect": 200,
+  "PointsForCorrectMethod": 150,
+  "PointsForCorrectMotive": 150
+}

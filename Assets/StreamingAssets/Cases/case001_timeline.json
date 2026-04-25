@@ -1,0 +1,30 @@
+{
+  "Id": "timeline_case001",
+  "TimelineTitle": "案发当晚时间线",
+  "TimelineDescription": "重建3月14日案发当晚的关键事件时间线",
+  "StartTimeLabel": "18:00",
+  "EndTimeLabel": "23:00",
+  "TotalTimeHours": 5.0,
+  "EventIds": [
+    "tl_meeting_ends",
+    "tl_cfo_leaves_fake",
+    "tl_secretary_leaves_fake",
+    "tl_security_patrol",
+    "tl_poisoning",
+    "tl_attack",
+    "tl_security_gap",
+    "tl_body_discovered"
+  ],
+  "CorrectOrderIds": [
+    "tl_meeting_ends",
+    "tl_cfo_leaves_fake",
+    "tl_secretary_leaves_fake",
+    "tl_security_patrol",
+    "tl_poisoning",
+    "tl_security_gap",
+    "tl_attack",
+    "tl_body_discovered"
+  ],
+  "PointsPerCorrectPlacement": 25,
+  "BonusForPerfectOrder": 100
+}

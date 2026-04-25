@@ -1,0 +1,163 @@
+{
+  "Id": "deduction_board_case001",
+  "BoardTitle": "案件推理板",
+  "BoardDescription": "整理人物关系、分析动机、判断真凶",
+  "Characters": [
+    {
+      "CharacterId": "char_victim",
+      "BoardPositionX": 0.5,
+      "BoardPositionY": 0.2,
+      "RequiredEvidenceToReveal": []
+    },
+    {
+      "CharacterId": "char_secretary",
+      "BoardPositionX": 0.25,
+      "BoardPositionY": 0.5,
+      "RequiredEvidenceToReveal": []
+    },
+    {
+      "CharacterId": "char_cfo",
+      "BoardPositionX": 0.75,
+      "BoardPositionY": 0.5,
+      "RequiredEvidenceToReveal": []
+    },
+    {
+      "CharacterId": "char_security",
+      "BoardPositionX": 0.5,
+      "BoardPositionY": 0.8,
+      "RequiredEvidenceToReveal": ["ev_security_footage"]
+    }
+  ],
+  "CorrectRelationships": [
+    {
+      "CharacterAId": "char_victim",
+      "CharacterBId": "char_cfo",
+      "RelationshipType": "Enemy",
+      "SupportingEvidence": ["ev_email_chain", "ev_victim_diary"],
+      "RelationshipDescription": "张伟发现了王强挪用公款的事，两人关系极度紧张"
+    },
+    {
+      "CharacterAId": "char_secretary",
+      "CharacterBId": "char_cfo",
+      "RelationshipType": "Enemy",
+      "SupportingEvidence": ["ev_victim_diary"],
+      "RelationshipDescription": "李敏和王强经常发生争执，她知道王强的秘密"
+    },
+    {
+      "CharacterAId": "char_victim",
+      "CharacterBId": "char_secretary",
+      "RelationshipType": "Colleague",
+      "SupportingEvidence": ["ev_wedding_photo"],
+      "RelationshipDescription": "李敏是张伟多年的秘书，两人过去可能有更深的关系"
+    },
+    {
+      "CharacterAId": "char_security",
+      "CharacterBId": "char_cfo",
+      "RelationshipType": "Unknown",
+      "SupportingEvidence": ["ev_security_footage"],
+      "RelationshipDescription": "王强可能收买了保安，让他帮忙掩盖真相"
+    }
+  ],
+  "DeductionNodeIds": [
+    "node_motive",
+    "node_weapon",
+    "node_alibi",
+    "node_fake_scene",
+    "node_mastermind"
+  ],
+  "SuspectOptions": [
+    {
+      "OptionId": "suspect_secretary",
+      "OptionText": "李敏（秘书）",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_victim_diary", "ev_wedding_photo"],
+      "Explanation": "李敏有动机，但真正的凶手是王强。李敏只是被王强利用了。"
+    },
+    {
+      "OptionId": "suspect_cfo",
+      "OptionText": "王强（CFO）",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_email_chain", "ev_empty_poison_bottle", "ev_broken_watch"],
+      "Explanation": "王强挪用公款被发现，为了掩盖罪行毒杀了张伟，然后伪造了刺杀现场。"
+    },
+    {
+      "OptionId": "suspect_security",
+      "OptionText": "赵刚（保安）",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_security_footage"],
+      "Explanation": "赵刚可能被收买协助，但他不是主谋。"
+    },
+    {
+      "OptionId": "suspect_unknown",
+      "OptionText": "未知的外部人员",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "没有证据表明有外部人员参与。所有线索都指向内部人员。"
+    }
+  ],
+  "MethodOptions": [
+    {
+      "OptionId": "method_knife",
+      "OptionText": "被拆信刀刺杀",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_bloody_letter_opener"],
+      "Explanation": "刺伤是死后伪造的。真正的死因是毒药。"
+    },
+    {
+      "OptionId": "method_poison",
+      "OptionText": "被神经性毒素毒杀",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_autopsy_report", "ev_empty_poison_bottle"],
+      "Explanation": "尸检报告显示，死者在被刺伤之前已经因神经性毒素中毒死亡。"
+    },
+    {
+      "OptionId": "method_strangulation",
+      "OptionText": "被勒死",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "没有发现勒死的痕迹。"
+    },
+    {
+      "OptionId": "method_multiple",
+      "OptionText": "多种方式结合",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "虽然有刺伤，但真正的死因只有一个——毒药。"
+    }
+  ],
+  "MotiveOptions": [
+    {
+      "OptionId": "motive_jealousy",
+      "OptionText": "情杀",
+      "IsCorrect": false,
+      "RequiredEvidence": ["ev_wedding_photo"],
+      "Explanation": "虽然有过去的关系证据，但这不是真正的动机。"
+    },
+    {
+      "OptionId": "motive_embezzlement",
+      "OptionText": "掩盖挪用公款罪行",
+      "IsCorrect": true,
+      "RequiredEvidence": ["ev_email_chain", "ev_victim_diary"],
+      "Explanation": "张伟发现了王强挪用公款的证据，王强为了灭口和掩盖罪行，策划了这场谋杀。"
+    },
+    {
+      "OptionId": "motive_robbery",
+      "OptionText": "抢劫",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "办公室没有明显的抢劫痕迹，保险箱也没有被翻乱。"
+    },
+    {
+      "OptionId": "motive_revenge",
+      "OptionText": "复仇",
+      "IsCorrect": false,
+      "RequiredEvidence": [],
+      "Explanation": "虽然有各种矛盾，但最直接的动机是掩盖财务犯罪。"
+    }
+  ],
+  "PointsPerCorrectRelationship": 30,
+  "PointsPerCorrectDeduction": 50,
+  "PointsForCorrectSuspect": 200,
+  "PointsForCorrectMethod": 150,
+  "PointsForCorrectMotive": 150
+}

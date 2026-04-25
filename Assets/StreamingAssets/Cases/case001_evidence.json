@@ -1,0 +1,258 @@
+[
+  {
+    "Id": "ev_bloody_letter_opener",
+    "EvidenceId": "ev_bloody_letter_opener",
+    "EvidenceName": "带血的拆信刀",
+    "EvidenceDescription": "在CEO办公室内发现的拆信刀，上面有被害人的血迹。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "基本信息",
+        "DetailContent": "这是一把银质拆信刀，属于CEO张伟。刀柄上有雕刻的花纹，看起来是一件纪念品。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "血迹分析",
+        "DetailContent": "血液检测证实是被害人张伟的血。但奇怪的是，血迹形态更像是事后涂抹上去的，而非喷溅形成。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_autopsy_report"]
+      },
+      {
+        "DetailTitle": "指纹",
+        "DetailContent": "刀柄上只有张伟的指纹，没有发现其他人的指纹。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": []
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_autopsy_report",
+        "ContradictionDescription": "拆信刀上的血迹是涂抹的，但尸检报告显示死者是被刺杀的。这说明拆信刀可能是伪造的凶器。",
+        "ContradictionPointValue": 50
+      }
+    ],
+    "Tags": ["weapon", "blood", "office"]
+  },
+  {
+    "Id": "ev_victim_diary",
+    "EvidenceId": "ev_victim_diary",
+    "EvidenceName": "被害人日记",
+    "EvidenceDescription": "CEO张伟的私人日记，最后几页提到了一些令人不安的事情。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "3月10日",
+        "DetailContent": "\"王强（CFO）今天又来找我谈审计的事。我告诉那些账我已经知道了，让他自己想办法。他看起来很紧张。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "3月12日",
+        "DetailContent": "\"李敏（秘书）的态度很奇怪。她问我是不是要调查王强的事。我没有回答。她知道太多了。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "3月14日",
+        "DetailContent": "\"收到一封匿名邮件，警告我不要深挖。看来他们已经知道我发现了什么。明天的董事会，我必须做出决定。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["diary", "motive", "secret"]
+  },
+  {
+    "Id": "ev_security_footage",
+    "EvidenceId": "ev_security_footage",
+    "EvidenceName": "监控录像",
+    "EvidenceDescription": "案发当晚的大楼监控录像片段。",
+    "Category": "Forensic",
+    "Details": [
+      {
+        "DetailTitle": "19:30",
+        "DetailContent": "CFO王强离开大楼。他看起来很匆忙，没有和保安打招呼。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "20:15",
+        "DetailContent": "秘书李敏离开大楼。她手里拿着一个文件夹，看起来很沉重。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "21:00",
+        "DetailContent": "保安赵刚开始巡逻。整个大楼看起来很安静。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "22:45",
+        "DetailContent": "注意：停车场出口的摄像头在这个时间点出现了15分钟的空白。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_broken_watch"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_wedding_photo",
+        "ContradictionDescription": "监控显示CFO在19:30就离开了，但婚礼照片的时间戳显示他20:00还在公司。",
+        "ContradictionPointValue": 75
+      }
+    ],
+    "Tags": ["camera", "timeline", "alibi"]
+  },
+  {
+    "Id": "ev_autopsy_report",
+    "EvidenceId": "ev_autopsy_report",
+    "EvidenceName": "尸检报告",
+    "EvidenceDescription": "法医出具的张伟死亡鉴定报告。",
+    "Category": "Forensic",
+    "Details": [
+      {
+        "DetailTitle": "死亡时间",
+        "DetailContent": "根据尸体温度和僵硬程度，推测死亡时间在22:00至23:00之间。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "死因",
+        "DetailContent": "死者胸部被锐器刺伤多次。但值得注意的是，血液中检测到了某种罕见的神经性毒素。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "关键发现",
+        "DetailContent": "刺伤发生在死者死亡之后。真正的死因是神经性毒素中毒。刺伤是死后伪装的。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_empty_poison_bottle"]
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["autopsy", "cause_of_death", "poison"]
+  },
+  {
+    "Id": "ev_email_chain",
+    "EvidenceId": "ev_email_chain",
+    "EvidenceName": "邮件往来记录",
+    "EvidenceDescription": "CEO电脑中发现的邮件往来记录，涉及公司财务问题。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "发件人：王强<CFO@company.com>",
+        "DetailContent": "\"张总，关于审计的事，我们可以谈谈。我手头有一些你可能感兴趣的信息。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "收件人：王强<CFO@company.com>",
+        "DetailContent": "\"王强，我已经知道你挪用公款的事了。审计报告我看过了。你最好主动辞职，否则我会报警。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "发件人：王强<CFO@company.com>",
+        "DetailContent": "\"张总，我们没必要闹得这么僵。你忘了当年我们是怎么起家的吗？那些事情如果曝光，对谁都没有好处。\"",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["email", "motive", "embezzlement"]
+  },
+  {
+    "Id": "ev_wedding_photo",
+    "EvidenceId": "ev_wedding_photo",
+    "EvidenceName": "婚礼照片",
+    "EvidenceDescription": "在秘书李敏的办公桌上发现的一张旧照片。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "照片内容",
+        "DetailContent": "照片上是一对新婚夫妇。新娘看起来很像年轻时的李敏。新郎的脸被涂掉了，但从照片背景的公司标志来看，这是在公司拍摄的。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "时间戳",
+        "DetailContent": "照片的数字时间戳显示是2004年3月15日拍摄的。背面有铅笔写的\"2004年3月15日，难忘的一天\"。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_victim_diary"]
+      },
+      {
+        "DetailTitle": "背景人物",
+        "DetailContent": "仔细观察照片背景，在人群中可以看到一个年轻的王强（CFO）。他当时就已经在公司了。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_email_chain"]
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["photo", "past", "relationship"]
+  },
+  {
+    "Id": "ev_empty_poison_bottle",
+    "EvidenceId": "ev_empty_poison_bottle",
+    "EvidenceName": "空毒药瓶",
+    "EvidenceDescription": "在办公楼后面的垃圾桶里发现的小玻璃瓶，瓶身有残余的神经性毒素。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "瓶子特征",
+        "DetailContent": "这是一个精致的棕色玻璃瓶，上面有法语标签。标签上写着\"仅限医疗用途\"。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "购买记录",
+        "DetailContent": "瓶底有一串编号。通过这个编号可以追溯到购买者是王强（CFO），他以公司名义购买的\"研究用化学试剂\"。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_email_chain"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_bloody_letter_opener",
+        "ContradictionDescription": "尸检报告显示死因是毒药，但现场留下的是带血的拆信刀。凶手试图伪造刺杀现场。",
+        "ContradictionPointValue": 100
+      }
+    ],
+    "Tags": ["poison", "weapon", "disposal"]
+  },
+  {
+    "Id": "ev_broken_watch",
+    "EvidenceId": "ev_broken_watch",
+    "EvidenceName": "损坏的手表",
+    "EvidenceDescription": "在CEO办公室外的走廊上发现的一块损坏的手表，指针停在22:45。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "手表信息",
+        "DetailContent": "这是一块昂贵的瑞士手表，型号很罕见。表蒙玻璃破碎，表冠断裂。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "时间指针",
+        "DetailContent": "指针停在22:45。这可能是案发的确切时间，或者是凶手故意留下的假线索。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "表主确认",
+        "DetailContent": "通过表壳内侧的刻字，确认这块表是CFO王强的。刻字是\"W.Q. 2010\"，与他的名字首字母和加入公司时间吻合。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_security_footage"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_security_footage",
+        "ContradictionDescription": "手表在22:45损坏，但监控录像中在这个时间点有15分钟空白。这不是巧合。",
+        "ContradictionPointValue": 80
+      }
+    ],
+    "Tags": ["watch", "time", "broken"]
+  }
+]

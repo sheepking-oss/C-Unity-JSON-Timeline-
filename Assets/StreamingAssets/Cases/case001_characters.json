@@ -1,0 +1,110 @@
+[
+  {
+    "Id": "char_victim",
+    "CharacterId": "char_victim",
+    "CharacterName": "张伟",
+    "CharacterDescription": "45岁，科技公司CEO。性格强势，在公司内外树敌不少。",
+    "Role": "Victim",
+    "IsSuspect": false,
+    "IsWitness": false,
+    "IsVictim": true,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_secretary",
+        "RelationshipType": "Colleague",
+        "RelationshipDescription": "多年的秘书和助手"
+      },
+      {
+        "TargetCharacterId": "char_cfo",
+        "RelationshipType": "Colleague",
+        "RelationshipDescription": "公司合伙人，最近关系紧张"
+      },
+      {
+        "TargetCharacterId": "char_security",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "公司保安"
+      }
+    ]
+  },
+  {
+    "Id": "char_secretary",
+    "CharacterId": "char_secretary",
+    "CharacterName": "李敏",
+    "CharacterDescription": "32岁，CEO的秘书。工作认真负责，对公司情况了如指掌。",
+    "Role": "Witness",
+    "IsSuspect": true,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_victim",
+        "RelationshipType": "Colleague",
+        "RelationshipDescription": "多年的秘书和助手"
+      },
+      {
+        "TargetCharacterId": "char_cfo",
+        "RelationshipType": "Enemy",
+        "RelationshipDescription": "两人经常发生争执"
+      },
+      {
+        "TargetCharacterId": "char_security",
+        "RelationshipType": "Friend",
+        "RelationshipDescription": "关系不错的同事"
+      }
+    ]
+  },
+  {
+    "Id": "char_cfo",
+    "CharacterId": "char_cfo",
+    "CharacterName": "王强",
+    "CharacterDescription": "42岁，公司CFO。表面上与CEO关系融洽，但最近财务审计发现一些问题。",
+    "Role": "Suspect",
+    "IsSuspect": true,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_victim",
+        "RelationshipType": "Enemy",
+        "RelationshipDescription": "公司合伙人，最近关系紧张"
+      },
+      {
+        "TargetCharacterId": "char_secretary",
+        "RelationshipType": "Enemy",
+        "RelationshipDescription": "两人经常发生争执"
+      },
+      {
+        "TargetCharacterId": "char_security",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "普通同事关系"
+      }
+    ]
+  },
+  {
+    "Id": "char_security",
+    "CharacterId": "char_security",
+    "CharacterName": "赵刚",
+    "CharacterDescription": "28岁，公司保安。案发当晚值夜班，是第一个发现尸体的人。",
+    "Role": "Witness",
+    "IsSuspect": false,
+    "IsWitness": true,
+    "IsVictim": false,
+    "Relationships": [
+      {
+        "TargetCharacterId": "char_victim",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "公司保安"
+      },
+      {
+        "TargetCharacterId": "char_secretary",
+        "RelationshipType": "Friend",
+        "RelationshipDescription": "关系不错的同事"
+      },
+      {
+        "TargetCharacterId": "char_cfo",
+        "RelationshipType": "Neutral",
+        "RelationshipDescription": "普通同事关系"
+      }
+    ]
+  }
+]

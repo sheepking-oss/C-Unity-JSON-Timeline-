@@ -1,0 +1,276 @@
+[
+  {
+    "Id": "ev_broken_frame",
+    "EvidenceId": "ev_broken_frame",
+    "EvidenceName": "破碎的画框",
+    "EvidenceDescription": "在《月光下的少女》原来悬挂位置发现的一个破碎画框碎片。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "基本信息",
+        "DetailContent": "这是一个名贵的古董画框，看起来是专门为这幅画定制的。画框边缘有明显的撬痕。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "纤维证据",
+        "DetailContent": "在画框缝隙中发现了一根不属于这幅画的颜料碎片。这些颜料是现代合成颜料，而原画使用的是19世纪的颜料。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_fake_painting"]
+      },
+      {
+        "DetailTitle": "DNA样本",
+        "DetailContent": "画框内侧发现了少量皮肤组织样本。DNA鉴定显示这是一名女性留下的。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_dna_sample"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_alarm_disabled",
+        "ContradictionDescription": "画框被暴力撬开，但安保系统却没有被触发。这说明窃贼有内部人员协助，或者非常熟悉安保系统。",
+        "ContradictionPointValue": 50
+      }
+    ],
+    "Tags": ["frame", "broken", "physical"]
+  },
+  {
+    "Id": "ev_security_log_art",
+    "EvidenceId": "ev_security_log_art",
+    "EvidenceName": "安保记录",
+    "EvidenceDescription": "案发当晚的人员进出和监控记录。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "18:00",
+        "DetailContent": "保安陈大山开始值班。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "19:30",
+        "DetailContent": "修复师苏婉清离开艺术馆。她登记的离开时间是19:30。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "20:00",
+        "DetailContent": "馆长林月如离开艺术馆。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "21:15",
+        "DetailContent": "名画展区的监控出现5分钟空白。这段时间刚好是保安换班巡逻的间隙。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_alarm_disabled"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_purchase_record",
+        "ContradictionDescription": "苏婉清的离开时间是19:30，但咖啡馆的记录显示她20:15还在那里。她没有直接回家。",
+        "ContradictionPointValue": 75
+      }
+    ],
+    "Tags": ["security", "log", "timeline"]
+  },
+  {
+    "Id": "ev_alarm_disabled",
+    "EvidenceId": "ev_alarm_disabled",
+    "EvidenceName": "被关闭的警报",
+    "EvidenceDescription": "安保系统记录显示，名画展区的报警系统在案发时段被人为关闭了。",
+    "Category": "Forensic",
+    "Details": [
+      {
+        "DetailTitle": "关闭时间",
+        "DetailContent": "系统记录显示，名画展区的报警系统在21:10被关闭，21:20重新开启。中间有10分钟的空白期。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "关闭方式",
+        "DetailContent": "警报是用正确的管理员密码关闭的，而不是被黑客攻击。这说明窃贼知道密码，或者是内部人员。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "操作记录",
+        "DetailContent": "系统日志显示，这次操作是从馆长办公室的电脑进行的。但馆长声称她已经回家了。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_insurance_policy"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_security_log_art",
+        "ContradictionDescription": "馆长20:00就离开了，但警报是21:10从她的电脑关闭的。要么她的不在场证明有问题。",
+        "ContradictionPointValue": 80
+      }
+    ],
+    "Tags": ["alarm", "security", "password"]
+  },
+  {
+    "Id": "ev_insurance_policy",
+    "EvidenceId": "ev_insurance_policy",
+    "EvidenceName": "巨额保单",
+    "EvidenceDescription": "在馆长办公室发现的保险单，显示《月光下的少女》投保了巨额保险。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "投保金额",
+        "DetailContent": "这幅画投保了5000万元人民币的保险。受益人是艺术馆。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "投保人",
+        "DetailContent": "保单是三个月前才投保的，由馆长林月如亲自办理。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "特别条款",
+        "DetailContent": "保单有一个特别条款：如果画作在展览期间失窃，保险公司将全额赔付。而且赔付金直接支付给艺术馆，由馆长全权处理。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_fake_painting"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_fake_painting",
+        "ContradictionDescription": "投保的画作是假的，但馆长却为它投保了巨额保险。她要么被骗了，要么她就是同谋。",
+        "ContradictionPointValue": 100
+      }
+    ],
+    "Tags": ["insurance", "money", "motive"]
+  },
+  {
+    "Id": "ev_fake_painting",
+    "EvidenceId": "ev_fake_painting",
+    "EvidenceName": "假画",
+    "EvidenceDescription": "在保安室发现的一幅画，看起来与失窃的名画非常相似。",
+    "Category": "Physical",
+    "Details": [
+      {
+        "DetailTitle": "鉴定结果",
+        "DetailContent": "这幅画是一幅精湛的仿制品。颜料是现代合成颜料，笔法和风格与原作有细微差异。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "发现地点",
+        "DetailContent": "这幅画是在保安陈大山的储物柜里发现的。他声称不知道这幅画是他帮忙保管的一幅个人收藏。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "背面签名",
+        "DetailContent": "假画的背面有一个签名\"S.W.Q.。这不是画家的签名风格。这是修复师苏婉清的姓名首字母缩写。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_love_letters"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_love_letters",
+        "ContradictionDescription": "假画上有苏婉清的首字母签名，而且情书中也提到她多年来一直在临摹这幅画。",
+        "ContradictionPointValue": 90
+      }
+    ],
+    "Tags": ["fake", "painting", "forgery"]
+  },
+  {
+    "Id": "ev_love_letters",
+    "EvidenceId": "ev_love_letters",
+    "EvidenceName": "情书",
+    "EvidenceDescription": "在修复师办公室发现的一叠旧信件。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "发件人",
+        "DetailContent": "这些信是一位叫\"婉儿\"写给一位叫\"明远\"的人的。信的落款是S.W.Q.。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "内容",
+        "DetailContent": "信中提到了一幅画，\"月光下的少女\"。写信人说她\"每次修复这幅画时，都感觉像是在和母亲对话。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "关键线索",
+        "DetailContent": "最后一封信写于一个月前：\"明远，我终于决定了。这幅画应该属于我。我是她的女儿。你会帮我的，对吗？\"",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_purchase_record"]
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["letter", "love", "secret"]
+  },
+  {
+    "Id": "ev_dna_sample",
+    "EvidenceId": "ev_dna_sample",
+    "EvidenceName": "DNA样本",
+    "EvidenceDescription": "从画框上提取的皮肤组织DNA样本。",
+    "Category": "Forensic",
+    "Details": [
+      {
+        "DetailTitle": "鉴定结果",
+        "DetailContent": "DNA是女性的，与现场留下的其他样本进行比对。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "比对结果",
+        "DetailContent": "DNA与苏婉清的DNA完全匹配。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_fake_painting"]
+      },
+      {
+        "DetailTitle": "额外发现",
+        "DetailContent": "进一步的基因检测显示，苏婉清与名画《月光下的少女》的原画家有血缘关系。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_love_letters"]
+      }
+    ],
+    "ContradictsWith": [
+      {
+        "ContradictingEvidenceId": "ev_security_log_art",
+        "ContradictionDescription": "苏婉清声称她19:30就离开了，但她的DNA却出现在21:00左右被移动的画框上。",
+        "ContradictionPointValue": 100
+      }
+    ],
+    "Tags": ["dna", "forensic", "evidence"]
+  },
+  {
+    "Id": "ev_purchase_record",
+    "EvidenceId": "ev_purchase_record",
+    "EvidenceName": "购买记录",
+    "EvidenceDescription": "从咖啡馆获取的消费记录，显示案发当晚相关人员的行踪。",
+    "Category": "Document",
+    "Details": [
+      {
+        "DetailTitle": "苏婉清的行踪",
+        "DetailContent": "苏婉清在20:15在艺术馆附近的咖啡店消费。她的离开时间与保安记录的19:30不符。",
+        "IsInitiallyVisible": true,
+        "RequiredEvidenceToReveal": []
+      },
+      {
+        "DetailTitle": "馆长的行踪",
+        "DetailContent": "馆长林月如20:30还在艺术馆附近。她的车停在后门。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_alarm_disabled"]
+      },
+      {
+        "DetailTitle": "保安的行踪",
+        "DetailContent": "保安陈大山在21:05出现在附近的便利店。他声称他一直在艺术馆巡逻，但这段时间没有离开过。",
+        "IsInitiallyVisible": false,
+        "RequiredEvidenceToReveal": ["ev_fake_painting"]
+      }
+    ],
+    "ContradictsWith": [],
+    "Tags": ["purchase", "record", "alibi"]
+  }
+]
