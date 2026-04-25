@@ -6,7 +6,7 @@ using DetectiveGame.Evidence;
 
 namespace DetectiveGame.Investigation
 {
-    public class ContradictionSystem : MonoBehaviour
+    public class ContradictionSystem : MonoBehaviour, ICaseAware
     {
         public static ContradictionSystem Instance { get; private set; }
 
@@ -14,12 +14,14 @@ namespace DetectiveGame.Investigation
         public event Action<int> OnContradictionScoreUpdated;
         public event Action OnContradictionModeStarted;
         public event Action OnContradictionModeEnded;
+        public event Action OnContradictionCleared;
 
         private bool _isInContradictionMode;
         private EvidenceDataSO _selectedEvidence1;
         private EvidenceDataSO _selectedEvidence2;
         private int _totalContradictionPoints;
         private List<ContradictionAttempt> _contradictionHistory = new List<ContradictionAttempt>();
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -29,6 +31,39 @@ namespace DetectiveGame.Investigation
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var evidenceState = currentCase.EvidenceState;
+            evidenceState.TotalContradictionPoints = _totalContradictionPoints;
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var evidenceState = currentCase.EvidenceState;
+            _totalContradictionPoints = evidenceState.TotalContradictionPoints;
+        }
+
+        public void ClearAllStates()
+        {
+            _isInContradictionMode = false;
+            _selectedEvidence1 = null;
+            _selectedEvidence2 = null;
+            _totalContradictionPoints = 0;
+            _contradictionHistory.Clear();
+            OnContradictionCleared?.Invoke();
         }
 
         public void StartContradictionMode()

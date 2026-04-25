@@ -19,12 +19,12 @@ namespace DetectiveGame.CaseResolution
         public event Action<CaseDataSO, CaseResolutionResult> OnCaseCompleted;
         public event Action<string> OnSaveLoaded;
         public event Action<string> OnSaveCreated;
+        public event Action<CaseDataSO> OnCaseSwitched;
 
         [Header("Available Cases")]
         [SerializeField] private List<CaseDataSO> _availableCases = new List<CaseDataSO>();
 
-        private CaseDataSO _currentCase;
-        private CaseOutcome _currentCaseOutcome;
+        private CaseLifecycleManager _lifecycleManager;
         private Dictionary<string, CaseProgress> _caseProgress = new Dictionary<string, CaseProgress>();
 
         private void Awake()
@@ -36,16 +36,41 @@ namespace DetectiveGame.CaseResolution
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            FindLifecycleManager();
+        }
+
+        private void FindLifecycleManager()
+        {
+            if (_lifecycleManager == null)
+            {
+                _lifecycleManager = FindObjectOfType<CaseLifecycleManager>();
+                if (_lifecycleManager == null)
+                {
+                    Debug.LogWarning("CaseLifecycleManager not found in scene. Case switching may not work correctly.");
+                }
+            }
         }
 
         public void StartCase(CaseDataSO caseData)
         {
             if (caseData == null) return;
 
-            _currentCase = caseData;
-            _currentCaseOutcome = CaseOutcome.InProgress;
+            FindLifecycleManager();
 
-            InitializeManagers();
+            if (_lifecycleManager != null)
+            {
+                var caseInstance = _lifecycleManager.StartNewCase(caseData);
+                if (caseInstance == null)
+                {
+                    Debug.LogError("Failed to start case through CaseLifecycleManager");
+                    return;
+                }
+            }
+            else
+            {
+                FallbackInitializeManagers(caseData);
+            }
 
             if (!_caseProgress.ContainsKey(caseData.Id))
             {
@@ -62,9 +87,10 @@ namespace DetectiveGame.CaseResolution
             }
 
             OnCaseStarted?.Invoke(caseData);
+            OnCaseSwitched?.Invoke(caseData);
         }
 
-        private void InitializeManagers()
+        private void FallbackInitializeManagers(CaseDataSO caseData)
         {
             var investigationManager = InvestigationManager.Instance;
             var evidenceManager = EvidenceManager.Instance;
@@ -73,26 +99,47 @@ namespace DetectiveGame.CaseResolution
             var deductionManager = DeductionManager.Instance;
             var scoreManager = ScoreManager.Instance;
 
-            investigationManager?.InitializeInvestigation(_currentCase);
-            evidenceManager?.InitializeEvidence(_currentCase.AllEvidence);
-            dialogueManager?.InitializeWitnesses(_currentCase.Witnesses);
-            timelineManager?.InitializeTimeline(_currentCase.TimelineData);
-            deductionManager?.InitializeBoard(_currentCase.DeductionBoard);
-            scoreManager?.InitializeForCase(_currentCase);
+            evidenceManager?.ClearAllStates();
+            dialogueManager?.ClearAllStates();
+            timelineManager?.ClearAllStates();
+            deductionManager?.ClearAllStates();
+            investigationManager?.ClearAllStates();
+            scoreManager?.ClearAllStates();
+
+            investigationManager?.InitializeInvestigation(caseData);
+            evidenceManager?.InitializeEvidence(caseData.AllEvidence);
+            dialogueManager?.InitializeWitnesses(caseData.Witnesses);
+            timelineManager?.InitializeTimeline(caseData.TimelineData);
+            deductionManager?.InitializeBoard(caseData.DeductionBoard);
+            scoreManager?.InitializeForCase(caseData);
         }
 
         public void CompleteCurrentCase()
         {
-            if (_currentCase == null) return;
+            var currentCaseData = CurrentCase;
+            if (currentCaseData == null) return;
+
+            FindLifecycleManager();
+
+            if (_lifecycleManager != null && _lifecycleManager.HasActiveCase)
+            {
+                _lifecycleManager.CurrentCase.Outcome = CaseOutcome.InProgress;
+            }
 
             var scoreManager = ScoreManager.Instance;
             var result = scoreManager?.CloseCase();
 
             if (result != null)
             {
-                _currentCaseOutcome = result.IsPerfectEnding ? CaseOutcome.ClosedPerfect : CaseOutcome.ClosedNormal;
+                var outcome = result.IsPerfectEnding ? CaseOutcome.ClosedPerfect : CaseOutcome.ClosedNormal;
 
-                if (_caseProgress.TryGetValue(_currentCase.Id, out var progress))
+                if (_lifecycleManager != null && _lifecycleManager.HasActiveCase)
+                {
+                    _lifecycleManager.CurrentCase.Outcome = outcome;
+                    _lifecycleManager.CurrentCase.CompletionTime = DateTime.Now;
+                }
+
+                if (_caseProgress.TryGetValue(currentCaseData.Id, out var progress))
                 {
                     progress.IsCompleted = true;
                     progress.FinalScore = result.TotalScore;
@@ -103,7 +150,7 @@ namespace DetectiveGame.CaseResolution
                 }
             }
 
-            OnCaseCompleted?.Invoke(_currentCase, result);
+            OnCaseCompleted?.Invoke(currentCaseData, result);
         }
 
         public void SaveGame(string saveSlotName)
@@ -322,8 +369,32 @@ namespace DetectiveGame.CaseResolution
             return Path.Combine(Application.persistentDataPath, "DetectiveGameSaves");
         }
 
-        public CaseDataSO CurrentCase => _currentCase;
-        public CaseOutcome CurrentCaseOutcome => _currentCaseOutcome;
+        public CaseDataSO CurrentCase
+        {
+            get
+            {
+                FindLifecycleManager();
+                if (_lifecycleManager != null && _lifecycleManager.HasActiveCase)
+                {
+                    return _lifecycleManager.CurrentCase.CaseData;
+                }
+                return null;
+            }
+        }
+
+        public CaseOutcome CurrentCaseOutcome
+        {
+            get
+            {
+                FindLifecycleManager();
+                if (_lifecycleManager != null && _lifecycleManager.HasActiveCase)
+                {
+                    return _lifecycleManager.CurrentCase.Outcome;
+                }
+                return CaseOutcome.InProgress;
+            }
+        }
+
         public IReadOnlyList<CaseDataSO> AvailableCases => _availableCases;
     }
 

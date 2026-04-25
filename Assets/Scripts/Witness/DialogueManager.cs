@@ -7,7 +7,7 @@ using DetectiveGame.Evidence;
 
 namespace DetectiveGame.Witness
 {
-    public class DialogueManager : MonoBehaviour
+    public class DialogueManager : MonoBehaviour, ICaseAware
     {
         public static DialogueManager Instance { get; private set; }
 
@@ -18,12 +18,14 @@ namespace DetectiveGame.Witness
         public event Action<bool, string> OnContradictionResult;
         public event Action OnDialogueEnded;
         public event Action<WitnessDataSO> OnWitnessUnlocked;
+        public event Action OnDialogueCleared;
 
         private Dictionary<string, WitnessState> _witnessStates = new Dictionary<string, WitnessState>();
         private WitnessDataSO _currentWitness;
         private DialogueNodeSO _currentNode;
         private int _contradictionFailures;
         private DialogueNodeSO _contradictionCheckNode;
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -33,6 +35,69 @@ namespace DetectiveGame.Witness
                 return;
             }
             Instance = this;
+        }
+
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.DialogueState;
+            state.WitnessStates.Clear();
+
+            foreach (var kvp in _witnessStates)
+            {
+                state.WitnessStates[kvp.Key] = new WitnessStateEntry
+                {
+                    IsAvailable = kvp.Value.IsAvailable,
+                    SpokenTo = kvp.Value.SpokenTo,
+                    CompletedNodes = kvp.Value.CompletedNodes.ToList()
+                };
+            }
+
+            state.CurrentWitnessId = _currentWitness?.Id ?? "";
+            state.CurrentNodeId = _currentNode?.Id ?? "";
+            state.ContradictionFailures = _contradictionFailures;
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.DialogueState;
+            if (state.WitnessStates.Count == 0) return;
+
+            var witnessLookup = new Dictionary<string, WitnessDataSO>();
+            if (currentCase.CaseData != null)
+            {
+                foreach (var witness in currentCase.CaseData.Witnesses)
+                {
+                    witnessLookup[witness.Id] = witness;
+                }
+            }
+
+            var dialogueStateData = new DialogueStateData
+            {
+                WitnessStates = state.WitnessStates
+            };
+
+            LoadDialogueStateData(dialogueStateData, witnessLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _witnessStates.Clear();
+            _currentWitness = null;
+            _currentNode = null;
+            _contradictionFailures = 0;
+            _contradictionCheckNode = null;
+            OnDialogueCleared?.Invoke();
         }
 
         public void InitializeWitnesses(IEnumerable<WitnessDataSO> witnesses)

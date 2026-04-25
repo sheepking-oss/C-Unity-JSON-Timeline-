@@ -7,7 +7,7 @@ using DetectiveGame.Evidence;
 
 namespace DetectiveGame.Timeline
 {
-    public class TimelineManager : MonoBehaviour
+    public class TimelineManager : MonoBehaviour, ICaseAware
     {
         public static TimelineManager Instance { get; private set; }
 
@@ -16,12 +16,17 @@ namespace DetectiveGame.Timeline
         public event Action<TimelineEventSO> OnEventRemoved;
         public event Action<int> OnTimelineScoreChanged;
         public event Action<bool> OnTimelineCompleted;
+        public event Action<ComprehensiveValidationResult> OnValidationPerformed;
+        public event Action<List<string>> OnErrorsFound;
+        public event Action OnTimelineCleared;
 
         private TimelineDataSO _currentTimeline;
         private Dictionary<string, TimelineEventState> _eventStates = new Dictionary<string, TimelineEventState>();
         private List<TimelineEventSO> _placedEvents = new List<TimelineEventSO>();
         private int _currentScore;
         private bool _isCompleted;
+        private ComprehensiveValidationResult _lastValidationResult;
+        private CaseInstance _boundCase;
 
         private void Awake()
         {
@@ -33,6 +38,75 @@ namespace DetectiveGame.Timeline
             Instance = this;
         }
 
+        public void OnCaseChanged(CaseInstance newCase)
+        {
+            _boundCase = newCase;
+        }
+
+        public void OnCaseCleared()
+        {
+            ClearAllStates();
+            _boundCase = null;
+        }
+
+        public void SaveStateToCase(CaseInstance currentCase)
+        {
+            var state = currentCase.TimelineState;
+            state.EventStates.Clear();
+            state.PlacedEventOrder.Clear();
+
+            foreach (var kvp in _eventStates)
+            {
+                state.EventStates[kvp.Key] = new TimelineEventStateEntry
+                {
+                    IsUnlocked = kvp.Value.IsUnlocked,
+                    IsPlaced = kvp.Value.IsPlaced,
+                    PlacementIndex = kvp.Value.PlacementIndex
+                };
+            }
+
+            state.PlacedEventOrder = _placedEvents.Select(e => e.Id).ToList();
+            state.CurrentScore = _currentScore;
+            state.IsCompleted = _isCompleted;
+        }
+
+        public void LoadStateFromCase(CaseInstance currentCase)
+        {
+            var state = currentCase.TimelineState;
+            if (state.EventStates.Count == 0) return;
+
+            var eventLookup = new Dictionary<string, TimelineEventSO>();
+            if (currentCase.CaseData?.TimelineData != null)
+            {
+                foreach (var ev in currentCase.CaseData.TimelineData.AllEvents)
+                {
+                    eventLookup[ev.Id] = ev;
+                }
+            }
+
+            var timelineStateData = new TimelineStateData
+            {
+                TimelineId = currentCase.CaseData?.TimelineData?.Id ?? "",
+                CurrentScore = state.CurrentScore,
+                IsCompleted = state.IsCompleted,
+                EventStates = state.EventStates,
+                PlacedEventOrder = state.PlacedEventOrder
+            };
+
+            LoadTimelineStateData(timelineStateData, currentCase.CaseData?.TimelineData, eventLookup);
+        }
+
+        public void ClearAllStates()
+        {
+            _currentTimeline = null;
+            _eventStates.Clear();
+            _placedEvents.Clear();
+            _currentScore = 0;
+            _isCompleted = false;
+            _lastValidationResult = null;
+            OnTimelineCleared?.Invoke();
+        }
+
         public void InitializeTimeline(TimelineDataSO timeline)
         {
             _currentTimeline = timeline;
@@ -40,6 +114,7 @@ namespace DetectiveGame.Timeline
             _placedEvents.Clear();
             _currentScore = 0;
             _isCompleted = false;
+            _lastValidationResult = null;
 
             if (timeline == null) return;
 
@@ -202,6 +277,57 @@ namespace DetectiveGame.Timeline
             }
         }
 
+        public ComprehensiveValidationResult PerformValidation()
+        {
+            if (_currentTimeline == null) return null;
+
+            _lastValidationResult = _currentTimeline.PerformComprehensiveValidation(_placedEvents);
+            OnValidationPerformed?.Invoke(_lastValidationResult);
+
+            if (_lastValidationResult.AllErrors != null && _lastValidationResult.AllErrors.Count > 0)
+            {
+                OnErrorsFound?.Invoke(_lastValidationResult.AllErrors);
+            }
+
+            return _lastValidationResult;
+        }
+
+        public List<string> GetCurrentErrors()
+        {
+            if (_lastValidationResult == null)
+            {
+                return PerformValidation()?.GetDetailedErrorReport() ?? new List<string>();
+            }
+            return _lastValidationResult.GetDetailedErrorReport();
+        }
+
+        public bool ValidateFullOrderOnly()
+        {
+            if (_currentTimeline == null) return false;
+            return _currentTimeline.IsOrderPerfect(_placedEvents);
+        }
+
+        public bool ValidateBindingsOnly()
+        {
+            if (_currentTimeline == null) return false;
+            var result = _currentTimeline.ValidateBindings(_placedEvents);
+            return result.IsFullyCorrect;
+        }
+
+        public bool ValidateSegmentsOnly()
+        {
+            if (_currentTimeline == null) return false;
+            var result = _currentTimeline.ValidateSegments(_placedEvents);
+            return result.IsFullyCorrect;
+        }
+
+        public bool ValidateAdjacencyOnly()
+        {
+            if (_currentTimeline == null) return false;
+            var result = _currentTimeline.ValidateAdjacency(_placedEvents);
+            return result.IsFullyCorrect;
+        }
+
         private void CheckCompletion()
         {
             if (_currentTimeline == null || _isCompleted) return;
@@ -212,19 +338,16 @@ namespace DetectiveGame.Timeline
             if (unlockedCount == _currentTimeline.AllEvents.Count &&
                 placedCount == _currentTimeline.CorrectOrder.Count)
             {
-                int correctCount = 0;
-                for (int i = 0; i < _placedEvents.Count && i < _currentTimeline.CorrectOrder.Count; i++)
-                {
-                    if (_placedEvents[i] == _currentTimeline.CorrectOrder[i])
-                    {
-                        correctCount++;
-                    }
-                }
+                var validationResult = PerformValidation();
 
-                if (correctCount == _currentTimeline.CorrectOrder.Count)
+                if (validationResult != null && validationResult.IsFullyCorrect)
                 {
                     _isCompleted = true;
                     OnTimelineCompleted?.Invoke(true);
+                }
+                else
+                {
+                    OnTimelineCompleted?.Invoke(false);
                 }
             }
         }
@@ -234,12 +357,100 @@ namespace DetectiveGame.Timeline
             return _currentScore;
         }
 
+        public int GetMaxPossibleScore()
+        {
+            if (_currentTimeline == null) return 0;
+            return _currentTimeline.CalculateMaxScore();
+        }
+
         public bool IsTimelineCompleted()
         {
             return _isCompleted;
         }
 
+        public bool IsAllEventsPlaced()
+        {
+            if (_currentTimeline == null) return false;
+            int unlockedCount = _eventStates.Values.Count(s => s.IsUnlocked);
+            return unlockedCount == _currentTimeline.AllEvents.Count &&
+                   _placedEvents.Count == _currentTimeline.CorrectOrder.Count;
+        }
+
+        public ComprehensiveValidationResult LastValidationResult => _lastValidationResult;
         public TimelineDataSO CurrentTimeline => _currentTimeline;
+
+        public List<string> GetHintForErrorAtPosition(int index)
+        {
+            var hints = new List<string>();
+
+            if (_currentTimeline == null || index < 0 || index >= _placedEvents.Count ||
+                index >= _currentTimeline.CorrectOrder.Count)
+            {
+                return hints;
+            }
+
+            var playerEvent = _placedEvents[index];
+            var correctEvent = _currentTimeline.CorrectOrder[index];
+
+            if (playerEvent != correctEvent)
+            {
+                hints.Add($"位置 {index + 1}：当前是 \"{playerEvent.EventName}\"");
+                hints.Add($"提示：这个位置应该是 \"{correctEvent.EventName}\"");
+
+                foreach (var binding in _currentTimeline.EventBindings)
+                {
+                    if (binding.BeforeEvent == correctEvent)
+                    {
+                        hints.Add($"提示：\"{correctEvent.EventName}\" 应该在 \"{binding.AfterEvent.EventName}\" 之前");
+                    }
+                    if (binding.AfterEvent == correctEvent)
+                    {
+                        hints.Add($"提示：\"{correctEvent.EventName}\" 应该在 \"{binding.BeforeEvent.EventName}\" 之后");
+                    }
+                }
+            }
+
+            return hints;
+        }
+
+        public List<string> GetSegmentHints()
+        {
+            var hints = new List<string>();
+
+            if (_currentTimeline == null) return hints;
+
+            foreach (var segment in _currentTimeline.Segments)
+            {
+                if (!string.IsNullOrEmpty(segment.SegmentHint))
+                {
+                    hints.Add($"【{segment.SegmentName}】{segment.SegmentHint}");
+                }
+            }
+
+            return hints;
+        }
+
+        public List<string> GetBindingHints()
+        {
+            var hints = new List<string>();
+
+            if (_currentTimeline == null) return hints;
+
+            foreach (var binding in _currentTimeline.EventBindings)
+            {
+                if (!string.IsNullOrEmpty(binding.BindingDescription))
+                {
+                    hints.Add(binding.BindingDescription);
+                }
+                else
+                {
+                    string adjacencyText = binding.MustBeAdjacent ? "（必须相邻）" : "";
+                    hints.Add($"\"{binding.BeforeEvent.EventName}\" 应该在 \"{binding.AfterEvent.EventName}\" 之前{adjacencyText}");
+                }
+            }
+
+            return hints;
+        }
 
         public TimelineStateData GetTimelineStateData()
         {
@@ -268,6 +479,7 @@ namespace DetectiveGame.Timeline
             _currentTimeline = timeline;
             _currentScore = data.CurrentScore;
             _isCompleted = data.IsCompleted;
+            _lastValidationResult = null;
 
             _eventStates.Clear();
             if (timeline != null)
